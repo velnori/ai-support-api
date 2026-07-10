@@ -5,7 +5,7 @@ class Settings(BaseSettings):
     app_version: str = "0.2.0"
     app_api_key: str
     openai_api_key: str | None = None
-    openai_model: str = "gpt-5.5"
+    openai_model: str = "gpt-5.4-mini"
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",
