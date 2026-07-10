@@ -15,6 +15,7 @@ from app.schemas import (
     SupportResponse,
 )
 from app.services.ai_service import create_openai_response
+from app.security import verify_api_key
 app = FastAPI(
     title="AI Support API",
     description=(
@@ -39,6 +40,7 @@ async def health_check(
 async def analyze_support_request(
     request: SupportRequest,
     settings: Settings = Depends(get_settings),
+    _: str = Depends(verify_api_key),
 ) -> SupportResponse:
     try:
         return await create_openai_response(request, settings)
@@ -67,6 +69,7 @@ async def submit_support_job(
     request: SupportRequest,
     background_tasks: BackgroundTasks,
     settings: Settings = Depends(get_settings),
+    _: str = Depends(verify_api_key),
 ) -> JobAcceptedResponse:
     job = create_job()
     background_tasks.add_task(
@@ -81,7 +84,10 @@ async def submit_support_job(
     response_model=JobStatusResponse,
     tags=["Background Jobs"],
 )
-async def read_support_job(job_id: str) -> JobStatusResponse:
+async def read_support_job(
+    job_id: str,
+    _: str = Depends(verify_api_key),
+) -> JobStatusResponse:
     job = get_job(job_id)
     if job is None:
         raise HTTPException(

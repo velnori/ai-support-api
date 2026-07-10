@@ -3,6 +3,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
     app_name: str = "AI Support API"
     app_version: str = "0.2.0"
+    app_api_key: str
     openai_api_key: str | None = None
     openai_model: str = "gpt-5.5"
     model_config = SettingsConfigDict(
